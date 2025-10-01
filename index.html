@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Aviator Super Signals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(25, 25, 35, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #ff0000, #ff6b00);
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .status-badge {
+            background: #00cc00;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .tracking-info {
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .signal-quality {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quality-badge {
+            background: #ff9900;
+            color: black;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .source {
+            font-size: 12px;
+            color: #ccc;
+        }
+        
+        .server-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #333;
+        }
+        
+        .server, .provider {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .connected, .live {
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        .current-signal {
+            padding: 25px 15px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid #333;
+        }
+        
+        .current-signal h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .multiplier {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff8c00, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+        
+        .guarantee {
+            font-size: 16px;
+            color: #00ff00;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .next-signal {
+            padding: 20px 15px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .next-time {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ffcc00;
+        }
+        
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff3333;
+            margin: 10px 0;
+        }
+        
+        .auto-generate {
+            font-size: 12px;
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        .ai-forecast {
+            background: linear-gradient(90deg, #0066ff, #00ccff);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ai-powered {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .accuracy {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        .signal-history {
+            padding: 15px;
+        }
+        
+        .signal-history h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ccc;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .time {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .history-multiplier {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        
+        .result {
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        .win {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+        
+        .ai-badge {
+            background: #0066ff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+        }
+        
+        .footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="status-badge pulse">ACTIVATED</div>
+            <div class="tracking-info">HRI TRACKED x ORIGINAL AVIATOR</div>
+        </div>
+        
+        <div class="signal-quality">
+            <span class="quality-badge">50%+ BEST SIGNAL</span>
+            <span class="source">COLOMBO ASIA DIRECT LIVE SIGNAL</span>
+        </div>
+        
+        <div class="server-info">
+            <div class="server">1XBET SERVER <span class="connected">CONNECTED</span></div>
+            <div class="provider">SPRIBE <span class="live">LIVE</span></div>
+        </div>
+        
+        <div class="current-signal">
+            <h3>CURRENT SUPER SIGNAL</h3>
+            <div class="multiplier">7.53X</div>
+            <div class="guarantee">100% WINNING GUARANTEED</div>
+        </div>
+        
+        <div class="next-signal">
+            <div>NEXT SUPER SIGNAL AT</div>
+            <div class="next-time">15:50</div>
+            <div class="countdown blink">04:13</div>
+            <div class="auto-generate">Next signal will generate automatically</div>
+        </div>
+        
+        <div class="ai-forecast">
+            <span class="ai-powered">🤖 AI POWERED FORECAST</span>
+            <span class="accuracy">98.7% ACCURACY</span>
+        </div>
+        
+        <div class="signal-history">
+            <h4>SIGNAL HISTORY</h4>
+            <div class="history-item">
+                <span class="time">11:49</span>
+                <span class="history-multiplier">7.53X</span>
+                <span class="result win">WIN</span>
+            </div>
+            <div class="history-item">
+                <span class="time">11:30</span>
+                <span class="history-multiplier">5.82X</span>
+                <span class="result win">WIN</span>
+                <span class="ai-badge">AI</span>
+            </div>
+            <div class="history-item">
+                <span class="time">11:15</span>
+                <span class="history-multiplier">9.41X</span>
+                <span class="result win">WIN</span>
+                <span class="ai-badge">AI</span>
+            </div>
+            <div class="history-item">
+                <span class="time">11:00</span>
+                <span class="history-multiplier">6.27X</span>
+                <span class="result win">WIN</span>
+            </div>
+            <div class="history-item">
+                <span class="time">10:45</span>
+                <span class="history-multiplier">8.92X</span>
+                <span class="result win">WIN</span>
+                <span class="ai-badge">AI</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            AI Quantum Neural Network v2.0 | COLOMBO ASIA SERVER
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const countdownElement = document.querySelector('.countdown');
+            let minutes = 4;
+            let seconds = 13;
+            
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                
+                if (seconds < 0) {
+                    minutes--;
+                    seconds = 59;
+                }
+                
+                if (minutes < 0) {
+                    clearInterval(countdownInterval);
+                    generateNewSignal();
+                    return;
+                }
+                
+                countdownElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        // Generate New Signal
+        function generateNewSignal() {
+            const multiplierElement = document.querySelector('.multiplier');
+            const historyContainer = document.querySelector('.signal-history');
+            const nextTimeElement = document.querySelector('.next-time');
+            
+            // Generate random multiplier between 5.0 and 12.0
+            const newMultiplier = (Math.random() * 7 + 5).toFixed(2);
+            
+            // Update current signal
+            multiplierElement.textContent = `${newMultiplier}X`;
+            
+            // Add to history
+            const now = new Date();
+            const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <span class="time">${timeString}</span>
+                <span class="history-multiplier">${newMultiplier}X</span>
+                <span class="result win">WIN</span>
+                <span class="ai-badge">AI</span>
+            `;
+            
+            historyContainer.appendChild(historyItem);
+            
+            // Update next signal time (15 minutes from now)
+            const nextTime = new Date(now.getTime() + 15 * 60000);
+            const nextTimeString = `${nextTime.getHours().toString().padStart(2, '0')}:${nextTime.getMinutes().toString().padStart(2, '0')}`;
+            nextTimeElement.textContent = nextTimeString;
+            
+            // Reset countdown
+            setTimeout(updateCountdown, 1000);
+        }
+        
+        // Connection Status Animation
+        function animateConnection() {
+            const connectedElement = document.querySelector('.connected');
+            setInterval(() => {
+                connectedElement.classList.toggle('pulse');
+            }, 3000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            animateConnection();
+            
+            // Auto-generate signal every 15 minutes (for demo, every 30 seconds)
+            setInterval(generateNewSignal, 30000);
+        });
+    </script>
+</body>
+</html>
